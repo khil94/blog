@@ -1,3 +1,5 @@
+import { FRETLINE_EXHIBIT } from "./vibe-projects";
+
 export interface Project {
   id: string;
   title: string;
@@ -16,6 +18,21 @@ export interface Project {
 }
 
 export const PROJECTS: Project[] = [
+  {
+    id: FRETLINE_EXHIBIT.id,
+    title: FRETLINE_EXHIBIT.title,
+    summary: FRETLINE_EXHIBIT.subtitle,
+    detailedDescription: FRETLINE_EXHIBIT.description,
+    thumbnail: FRETLINE_EXHIBIT.thumbnail,
+    screenshots: FRETLINE_EXHIBIT.screenshots,
+    tags: FRETLINE_EXHIBIT.tags,
+    links: {
+      live: FRETLINE_EXHIBIT.demoUrl,
+      article: "/vibe/fretline#exhibit",
+    },
+    featured: true,
+    year: 2026,
+  },
   {
     id: "project-1",
     title: "Portfolio Blog",

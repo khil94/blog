@@ -62,7 +62,7 @@ export function VibeCodingSection() {
               transition={{ duration: 0.4, delay: index * 0.1 }}
             >
               <Link
-                href={`/vibe`}
+                href={`/vibe/${project.id}#exhibit`}
                 className="group flex items-center gap-6 py-6 border-b-2 border-foreground/10 hover:border-foreground/40 transition-colors"
               >
                 <span className="text-4xl md:text-5xl font-black text-muted-foreground/30 font-mono tabular-nums group-hover:text-foreground/50 transition-colors">

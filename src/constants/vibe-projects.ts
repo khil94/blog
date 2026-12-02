@@ -8,6 +8,8 @@ export interface VibeProject {
   tags: string[];
   aiTool: string;
   demoUrl?: string;
+  demoLabel?: string;
+  additionalLinks?: { href: string; label: string }[];
   githubUrl?: string;
   createdAt: string;
   featured: boolean;
@@ -15,7 +17,33 @@ export interface VibeProject {
   platform: "web" | "android" | "ios" | "cross-platform";
 }
 
+export const FRETLINE_EXHIBIT: VibeProject = {
+  id: "fretline",
+  title: "Fretline",
+  subtitle: "일렉기타 연습실과 실시간 리듬게임",
+  description:
+    "일렉기타를 오디오 인터페이스에 연결하고 브라우저에서 연습할 수 있는 웹앱입니다. 연습실에서는 타브 악보로 곡을 연습하거나 주법을 살펴보고, ENCORE에서는 창작곡 3곡을 기타로 끝까지 연주합니다. 브라우저가 단음의 높이와 피킹 시점을 감지해 점수와 구간별 결과를 보여줍니다. 기타가 없어도 키보드나 터치로 게임을 체험할 수 있습니다.",
+  thumbnail: "/projects/vibe-coding/fretline/encore.png",
+  screenshots: [
+    "/projects/vibe-coding/fretline/encore.png",
+    "/projects/vibe-coding/fretline/score.png",
+    "/projects/vibe-coding/fretline/stage.png",
+  ],
+  tags: ["Web Audio API", "AudioWorklet", "Canvas"],
+  aiTool: "Codex",
+  demoUrl: "https://fretline.hyoil.blog/",
+  demoLabel: "Fretline 연습실 열기",
+  additionalLinks: [
+    { href: "https://fretline.hyoil.blog/encore/", label: "ENCORE 플레이" },
+  ],
+  createdAt: "2026-12",
+  featured: true,
+  exhibitNumber: 6,
+  platform: "web",
+};
+
 export const VIBE_PROJECTS: VibeProject[] = [
+  FRETLINE_EXHIBIT,
   {
     id: "snack-news",
     title: "SnackNews",

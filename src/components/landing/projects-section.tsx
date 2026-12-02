@@ -10,6 +10,7 @@ import {
 } from "framer-motion";
 import { ArrowRight, ArrowLeft, ExternalLink, Github, X, ZoomIn } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState, useRef } from "react";
 
 function ProjectModal({
@@ -150,6 +151,15 @@ function ProjectModal({
                     <ExternalLink className="w-5 h-5" strokeWidth={3} />
                   </a>
                 )}
+                {project.links.article && (
+                  <Link
+                    href={project.links.article}
+                    className="flex items-center justify-between w-full p-4 bg-background text-foreground border-brutal font-bold uppercase tracking-wider hover:bg-muted transition-colors shadow-brutal hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
+                  >
+                    <span>프로젝트 전시 보기</span>
+                    <ArrowRight className="w-5 h-5" strokeWidth={3} />
+                  </Link>
+                )}
                 {project.links.github && (
                   <a
                     href={project.links.github}
@@ -278,20 +288,16 @@ export function ProjectsSection() {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 1280) setItemsPerPage(3);
-      else if (window.innerWidth >= 768) setItemsPerPage(2);
-      else setItemsPerPage(1);
+      const perPage = window.innerWidth >= 1280 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+      setItemsPerPage(perPage);
+      setCurrentIndex((index) => Math.min(index, Math.max(0, projects.length - perPage)));
     };
     handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  }, [projects.length]);
 
   const maxIndex = Math.max(0, projects.length - itemsPerPage);
-
-  useEffect(() => {
-    if (currentIndex > maxIndex) setCurrentIndex(maxIndex);
-  }, [itemsPerPage, projects.length, currentIndex, maxIndex]);
 
   const nextSlide = () => {
     if (currentIndex < maxIndex) setCurrentIndex(currentIndex + 1);
